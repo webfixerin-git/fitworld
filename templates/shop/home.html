@@ -5,23 +5,33 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>Streetwear built in Salem.</h1>
-      <p class="lede">Hoodies, jerseys, tees and caps with a clean fit. Order online and pay cash when it reaches your door.</p>
+      <p class="hero-kicker"><span></span> FIT WORLD · SALEM, INDIA</p>
+      <h1>Own your<br><em>everyday.</em></h1>
+      <p class="lede">Fresh streetwear. Easy fits. Made to move with you.</p>
       <div class="hero-cta">
-        <a class="btn btn-solid" href="{% url 'shop:list' %}">Shop the collection</a>
-        <a class="btn btn-line" href="https://wa.me/{{ SHOP.whatsapp }}">Chat on WhatsApp</a>
+        <a class="btn btn-solid" href="{% url 'shop:list' %}">Shop the collection <span aria-hidden="true">↗</span></a>
+        <a class="hero-secondary" href="https://wa.me/{{ SHOP.whatsapp }}">Need help? Chat with us</a>
       </div>
-      <p class="rating"><strong>{{ SHOP.google_rating }}</strong> on Google from {{ SHOP.google_reviews }} reviews</p>
+      <p class="rating"><span class="rating-star" aria-hidden="true">★</span> <strong>{{ SHOP.google_rating }}</strong> on Google <span class="rating-divider">·</span> {{ SHOP.google_reviews }} reviews</p>
     </div>
-    <div class="hero-art" aria-hidden="{% if featured %}false{% else %}true{% endif %}">
-      <span class="numeral" aria-hidden="true">FW</span>
-      {% for p in featured %}
-        <a class="hero-shot shot-{{ forloop.counter }}" href="{{ p.get_absolute_url }}">
-          <img src="{{ p.main_image.image.url }}" alt="{{ p.name }}" width="800" height="1000" {% if not forloop.first %}loading="lazy"{% endif %}>
-          <span>{{ p.name }}<br><b>{{ p.price|money }}</b></span>
-        </a>
-      {% endfor %}
+    {% with p=featured.0 %}
+    <div class="hero-art{% if not p %} hero-art-empty{% endif %}">
+      {% if p %}
+      <a class="hero-product" href="{{ p.get_absolute_url }}" aria-label="Shop {{ p.name }}">
+        <img src="{{ p.main_image.image.url }}" alt="{{ p.name }}" width="800" height="1000">
+      </a>
+      <span class="hero-edition">NEW SEASON<br><b>01 / FW</b></span>
+      <a class="hero-product-note" href="{{ p.get_absolute_url }}">
+        <span><small>FEATURED PIECE</small><b>{{ p.name }}</b></span>
+        <strong>{{ p.price|money }} <span aria-hidden="true">↗</span></strong>
+      </a>
+      {% else %}
+      <div class="hero-empty-mark" aria-hidden="true">FW</div>
+      <p>New pieces are on the way.</p>
+      {% endif %}
+      <span class="hero-index" aria-hidden="true">F / W&nbsp;&nbsp; 2026</span>
     </div>
+    {% endwith %}
   </div>
 </section>
 
