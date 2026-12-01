@@ -101,6 +101,27 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-art-empty{display:grid;place-content:center;text-align:center;color:#D0CBC3;gap:1rem}
 .hero-empty-mark{font:900 9rem/.8 var(--display);color:transparent;-webkit-text-stroke:1px #D6A75B}
 .hero-art-empty p{margin:0}
+/* Keep the laptop hero composition on phones, scaled to the available width. */
+@media(max-width:759px){
+  .hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:clamp(300px,92vw,440px)}
+  .hero-copy{grid-row:auto;width:auto;margin:0;padding:1.2rem 0 1.2rem 1rem;align-self:center}
+  .hero-kicker{font-size:.55rem;letter-spacing:.1em;margin-bottom:.8rem}
+  .hero h1{font-size:clamp(2rem,8.5vw,4rem);margin-bottom:.8rem}
+  .hero .lede{font-size:.78rem;line-height:1.45}
+  .hero-cta{gap:.7rem;margin:1rem 0}
+  .hero .btn{font-size:.72rem;min-height:40px;padding:.55rem .65rem}
+  .hero .btn span{font-size:1rem}
+  .hero-secondary{font-size:.68rem}
+  .hero .rating{font-size:.65rem;line-height:1.4}
+  .hero .rating strong{font-size:.72rem}
+  .hero-art{min-height:0}
+  .hero-edition{top:.6rem;left:.55rem;padding:.35rem;font-size:.46rem}
+  .hero-product-note{left:.45rem;right:.45rem;bottom:.45rem;padding:.55rem;gap:.3rem}
+  .hero-product-note small{font-size:.48rem}
+  .hero-product-note b{font-size:.7rem}
+  .hero-product-note>strong{font-size:.68rem}
+  .hero-index{top:.65rem;right:.55rem;font-size:.48rem}
+}
 @media(min-width:760px){
   .hero-grid{grid-template-columns:minmax(360px,.85fr) minmax(0,1.15fr);min-height:590px}
   .hero-copy{grid-row:auto;width:auto;max-width:600px;margin:0 0 0 max(2rem,calc((100vw - 1200px)/2));padding:4rem 2.5rem 4rem 0;align-self:center}
