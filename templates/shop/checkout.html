@@ -3,7 +3,7 @@
 {% block title %}Checkout | {{ SHOP.name }}{% endblock %}
 {% block content %}
 <div class="wrap page-head"><h1>Checkout</h1><p class="muted">Pay cash to the courier when your order arrives.</p></div>
-<div class="wrap cart-grid">
+<div class="wrap cart-grid checkout-grid">
   <form method="post" class="form" novalidate>
     {% csrf_token %}
     {% if form.non_field_errors %}<p class="warn">{{ form.non_field_errors }}</p>{% endif %}
