@@ -19,7 +19,7 @@ def env(name, default=""):
 
 SECRET_KEY = env("SECRET_KEY", "dev-only-insecure-key-change-before-deploying")
 DEBUG = env("DEBUG", "1") == "1"
-ALLOWED_HOSTS = [h.strip() for h in env("ALLOWED_HOSTS", "localhost,127.0.0.1", "fitworld-9vm4.onrender.com").split(",") if h.strip()]
+ALLOWED_HOSTS = [h.strip() for h in env("ALLOWED_HOSTS", "localhost,127.0.0.1,fitworld-9vm4.onrender.com").split(",") if h.strip()]
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in env("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
 
 INSTALLED_APPS = [
