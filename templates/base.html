@@ -1,0 +1,78 @@
+{% load static shop_extras %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SHOP.name }}: streetwear from Salem{% endblock %}</title>
+  <meta name="description" content="{% block meta %}Premium men's streetwear from Salem: hoodies, jerseys, tees and caps. Cash on delivery across India.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">Pay cash when your order arrives. We deliver all over India.</div>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <a class="wordmark" href="{% url 'shop:home' %}" aria-label="{{ SHOP.name }} home">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l14 14-14 14L2 16z" fill="currentColor"/><path d="M10 12l6 8 6-8" fill="none" stroke="var(--paper)" stroke-width="2.4"/></svg>
+      <span>FIT WORLD</span>
+    </a>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <a href="{% url 'shop:list' %}">Shop all</a>
+      {% for c in nav_categories %}<a href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endfor %}
+      <a href="{% url 'shop:track' %}">Track order</a>
+    </nav>
+    <div class="tools">
+      <form class="search" action="{% url 'shop:list' %}" role="search">
+        <input type="search" name="q" placeholder="Search" aria-label="Search products" value="{{ request.GET.q }}">
+      </form>
+      <a class="bag" href="{% url 'shop:cart' %}" aria-label="Bag, {{ cart_count }} items">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>
+        <span class="bag-count" {% if not cart_count %}hidden{% endif %}>{{ cart_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% if messages %}
+<div class="toasts" role="status">
+  {% for m in messages %}<div class="toast toast-{{ m.level_tag }}">{{ m }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<main id="main">{% block content %}{% endblock %}</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">FIT WORLD</p>
+      <p>Premium clothing store in Salem. Hoodies, jerseys, tees and caps for men.</p>
+    </div>
+    <div>
+      <h2>Visit the store</h2>
+      <p>{{ SHOP.address }}</p>
+    </div>
+    <div>
+      <h2>Talk to us</h2>
+      <p><a href="tel:+91{{ SHOP.phone }}">+91 {{ SHOP.phone }}</a></p>
+      <p><a href="https://wa.me/{{ SHOP.whatsapp }}">WhatsApp us</a></p>
+      <p><a href="https://www.instagram.com/{{ SHOP.instagram }}/" rel="noopener">Instagram @{{ SHOP.instagram }}</a></p>
+    </div>
+    <div>
+      <h2>Help</h2>
+      <p><a href="{% url 'shop:track' %}">Track your order</a></p>
+      <p><a href="{% url 'shop:cart' %}">Your bag</a></p>
+    </div>
+  </div>
+  <div class="wrap foot-base">&copy; {% now "Y" %} {{ SHOP.name }}</div>
+</footer>
+<script src="{% static 'js/main.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

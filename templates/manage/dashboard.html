@@ -1,0 +1,38 @@
+{% extends "manage/base.html" %}
+{% load shop_extras %}
+{% block content %}
+<h1 class="mg-h1">Today</h1>
+<div class="mg-stats">
+  <a class="stat" href="{% url 'manage:orders' %}"><span>New orders today</span><b>{{ today_orders }}</b></a>
+  <a class="stat {% if pending %}hot{% endif %}" href="{% url 'manage:orders' %}?status=pending"><span>Waiting for your confirmation</span><b>{{ pending }}</b></a>
+  <a class="stat" href="{% url 'manage:orders' %}?status=confirmed"><span>To pack or ship</span><b>{{ to_ship }}</b></a>
+  <div class="stat"><span>Sales, last 7 days</span><b>{{ week_sales|money }}</b></div>
+</div>
+
+<div class="mg-cols">
+  <section class="mg-card">
+    <h2>Sales by day</h2>
+    <div class="bars" role="img" aria-label="Sales for the last 7 days">
+      {% for d in days %}
+      <div class="bar-col"><span class="bar-val">{{ d.sales|money }}</span><div class="bar-fill" style="height: {{ d.pct }}%"></div><span class="bar-day">{{ d.date|date:"D" }}</span></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mg-card">
+    <h2>Low stock</h2>
+    {% if low_stock %}
+    <ul class="mg-list">
+      {% for s in low_stock %}<li><a href="{% url 'admin:shop_product_change' s.product_id %}">{{ s.product.name }}, {{ s.label }}</a><b class="{% if s.stock == 0 %}zero{% endif %}">{{ s.stock }} left</b></li>{% endfor %}
+    </ul>
+    {% else %}<p class="muted">All sizes are well stocked.</p>{% endif %}
+    <p><a class="text-link" href="{% url 'admin:shop_product_add' %}">Add a product</a></p>
+  </section>
+</div>
+
+<section class="mg-card">
+  <h2>Recent orders</h2>
+  {% include "manage/_order_table.html" with orders=recent %}
+  <p><a class="text-link" href="{% url 'manage:orders' %}">See all orders</a></p>
+</section>
+{% endblock %}

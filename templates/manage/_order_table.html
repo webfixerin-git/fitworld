@@ -1,0 +1,20 @@
+{% load shop_extras %}
+{% if orders %}
+<div class="table-wrap">
+<table class="mg-table">
+  <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Placed</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td><a href="{% url 'manage:order' o.pk %}"><b>{{ o.number }}</b></a></td>
+      <td>{{ o.name }}<br><small class="muted">{{ o.phone }}</small></td>
+      <td>{{ o.items.all|length }}</td>
+      <td>{{ o.total|money }}</td>
+      <td><span class="pill st-{{ o.status }}">{{ o.get_status_display }}</span></td>
+      <td>{{ o.created|date:"j M, g:i A" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p class="muted">No orders yet.</p>{% endif %}

@@ -1,0 +1,9 @@
+{% if order.status == 'cancelled' %}
+  <p class="warn">This order was cancelled.</p>
+{% else %}
+<ol class="track" aria-label="Order progress">
+  {% for key, label in order.STATUS_CHOICES %}{% if key != 'cancelled' %}
+  <li class="{% if forloop.counter0 < order.progress_index %}done{% elif forloop.counter0 == order.progress_index %}now{% endif %}">{{ label }}</li>
+  {% endif %}{% endfor %}
+</ol>
+{% endif %}

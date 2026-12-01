@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}{{ product.name }} | {{ SHOP.name }}{% endblock %}
+{% block meta %}{{ product.name }} for {{ product.price|money }}. Cash on delivery across India.{% endblock %}
+{% block content %}
+<div class="wrap crumbs"><a href="{% url 'shop:list' %}">Shop</a> / <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></div>
+
+<section class="wrap pdp">
+  <div class="gallery">
+    <div class="gallery-main">
+      {% if product.main_image %}<img id="gallery-main" src="{{ product.main_image.image.url }}" alt="{{ product.name }}" width="800" height="1000">{% else %}<span class="noimg">FW</span>{% endif %}
+    </div>
+    {% if product.image_list|length > 1 %}
+    <div class="thumbs">
+      {% for im in product.image_list %}
+      <button type="button" class="thumb {% if forloop.first %}on{% endif %}" data-src="{{ im.image.url }}" aria-label="Show photo {{ forloop.counter }}"><img src="{{ im.image.url }}" alt="" width="120" height="150"></button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="pdp-info">
+    <h1>{{ product.name }}</h1>
+    <p class="price big">
+      <strong>{{ product.price|money }}</strong>
+      {% if product.discount_percent %}<s>{{ product.compare_price|money }}</s><span class="tag tag-sale inline">{{ product.discount_percent }}% off</span>{% endif %}
+    </p>
+
+    {% if product.in_stock %}
+    <form method="post" action="{% url 'shop:cart_add' product.id %}" class="buy">
+      {% csrf_token %}
+      {% if product.has_size_selection %}
+      <fieldset class="size-pick">
+        <legend>{% if product.category.slug == 'pants' %}Select waist size{% else %}Select size{% endif %}</legend>
+        <div class="size-row">
+          {% for s in product.size_list %}
+          <label class="size {% if s.stock <= 0 %}out{% endif %}">
+            <input type="radio" name="size" value="{{ s.label }}" required {% if s.stock <= 0 %}disabled{% endif %}>
+            <span>{{ s.label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% else %}<input type="hidden" name="size" value="One size">{% endif %}
+      <div class="qty-row">
+        <label for="qty">Quantity</label>
+        <select id="qty" name="qty">{% for n in "12345" %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select>
+      </div>
+      <button class="btn btn-solid btn-block" type="submit">Add to bag</button>
+      <a class="btn btn-wa btn-block" href="{{ wa_url }}" rel="noopener">Order on WhatsApp</a>
+    </form>
+    {% else %}
+      <p class="soldout-note">This piece is sold out right now. Message us on WhatsApp to ask about the next batch.</p>
+      <a class="btn btn-wa btn-block" href="{{ wa_url }}" rel="noopener">Ask on WhatsApp</a>
+    {% endif %}
+
+    <ul class="perks">
+      <li>Cash on delivery</li>
+      <li>Delivery all over India</li>
+      <li>Rated {{ SHOP.google_rating }} on Google</li>
+    </ul>
+
+    {% if product.description %}<div class="prose"><h2>Details</h2>{{ product.description|linebreaks }}</div>{% endif %}
+  </div>
+</section>
+
+{% if related %}
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">More {{ product.category.name }}</h2>
+    <div class="grid">{% for p in related %}{% include "shop/_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

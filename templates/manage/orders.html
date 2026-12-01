@@ -1,0 +1,23 @@
+{% extends "manage/base.html" %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<h1 class="mg-h1">Orders</h1>
+<div class="chips">
+  {% for key, label, n in tabs %}<a class="chip {% if status == key %}on{% endif %}" href="?status={{ key }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ label }} ({{ n }})</a>{% endfor %}
+</div>
+<form class="mg-search" method="get">
+  <input type="hidden" name="status" value="{{ status }}">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by order number, name or phone" aria-label="Search orders">
+  <button class="btn btn-solid btn-sm" type="submit">Search</button>
+</form>
+<section class="mg-card">
+  {% include "manage/_order_table.html" with orders=page.object_list %}
+  {% if page.paginator.num_pages > 1 %}
+  <nav class="pager">
+    {% if page.has_previous %}<a class="btn btn-line btn-sm" href="?status={{ status }}&q={{ q|urlencode }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn btn-line btn-sm" href="?status={{ status }}&q={{ q|urlencode }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

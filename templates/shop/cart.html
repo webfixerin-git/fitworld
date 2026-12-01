@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Your bag | {{ SHOP.name }}{% endblock %}
+{% block content %}
+<div class="wrap page-head"><h1>Your bag</h1></div>
+<div class="wrap">
+{% if lines %}
+  <div class="cart-grid">
+    <ul class="lines">
+      {% for l in lines %}
+      <li class="line">
+        <a class="line-img" href="{{ l.product.get_absolute_url }}">{% if l.product.main_image %}<img src="{{ l.product.main_image.image.url }}" alt="" width="96" height="120">{% endif %}</a>
+        <div class="line-info">
+          <a class="line-name" href="{{ l.product.get_absolute_url }}">{{ l.product.name }}</a>
+          <p class="muted">{% if l.size != 'One size' %}Size {{ l.size }} / {% endif %}{{ l.product.price|money }} each</p>
+          {% if not l.ok %}<p class="warn">{% if l.stock <= 0 %}Sold out. Remove this item.{% else %}Only {{ l.stock }} left. Lower the quantity.{% endif %}</p>{% endif %}
+          <div class="line-actions">
+            <form method="post" action="{% url 'shop:cart_update' %}" class="qty-form">
+              {% csrf_token %}<input type="hidden" name="key" value="{{ l.key }}">
+              <label class="sr" for="q-{{ forloop.counter }}">Quantity</label>
+              <select id="q-{{ forloop.counter }}" name="qty" data-autosubmit>
+                {% for n in "12345678" %}<option value="{{ n }}" {% if l.qty|stringformat:"s" == n %}selected{% endif %}>{{ n }}</option>{% endfor %}
+              </select>
+              <noscript><button class="btn btn-line btn-sm">Update</button></noscript>
+            </form>
+            <form method="post" action="{% url 'shop:cart_remove' %}">
+              {% csrf_token %}<input type="hidden" name="key" value="{{ l.key }}">
+              <button class="text-link" type="submit">Remove</button>
+            </form>
+          </div>
+        </div>
+        <strong class="line-total">{{ l.line_total|money }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <aside class="summary">
+      <h2>Order summary</h2>
+      <dl>
+        <div><dt>Subtotal</dt><dd>{{ subtotal|money }}</dd></div>
+        <div><dt>Delivery</dt><dd>{% if shipping %}{{ shipping|money }}{% else %}Free{% endif %}</dd></div>
+        <div class="total"><dt>Pay on delivery</dt><dd>{{ total|money }}</dd></div>
+      </dl>
+      {% if all_ok %}
+      <a class="btn btn-solid btn-block" href="{% url 'shop:checkout' %}">Continue to checkout</a>
+      {% else %}
+      <p class="warn">Fix the items marked above to continue.</p>
+      {% endif %}
+      <a class="text-link center" href="{% url 'shop:list' %}">Keep shopping</a>
+    </aside>
+  </div>
+{% else %}
+  <p class="empty">Your bag is empty. <a class="text-link" href="{% url 'shop:list' %}">Start shopping</a></p>
+{% endif %}
+</div>
+{% endblock %}

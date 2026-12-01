@@ -1,0 +1,20 @@
+{% load shop_extras %}
+<article class="card">
+  <a class="card-media" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    {% if p.main_image %}
+      <img class="img-main" src="{{ p.main_image.image.url }}" alt="" loading="lazy" width="800" height="1000">
+      {% if p.hover_image %}<img class="img-alt" src="{{ p.hover_image.image.url }}" alt="" loading="lazy" width="800" height="1000">{% endif %}
+    {% else %}<span class="noimg">FW</span>{% endif %}
+    {% if not p.in_stock %}<span class="tag tag-out">Sold out</span>
+    {% elif p.discount_percent %}<span class="tag tag-sale">{{ p.discount_percent }}% off</span>
+    {% elif p.is_new %}<span class="tag tag-new">New</span>{% endif %}
+  </a>
+  <div class="card-body">
+    <h3><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></h3>
+    <p class="price">
+      <strong>{{ p.price|money }}</strong>
+      {% if p.discount_percent %}<s>{{ p.compare_price|money }}</s>{% endif %}
+    </p>
+    {% if p.has_size_selection %}<p class="sizes">{% for s in p.size_list %}<span class="{% if s.stock <= 0 %}gone{% endif %}">{{ s.label }}</span>{% endfor %}</p>{% endif %}
+  </div>
+</article>

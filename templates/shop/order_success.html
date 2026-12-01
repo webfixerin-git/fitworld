@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Order {{ order.number }} | {{ SHOP.name }}{% endblock %}
+{% block content %}
+<div class="wrap narrow">
+  <div class="done-head">
+    <h1>Order placed</h1>
+    <p class="order-no">{{ order.number }}</p>
+    <p>Thank you, {{ order.name }}. One last step: send us your order number on WhatsApp so we can confirm it quickly.</p>
+    <a class="btn btn-wa" href="{{ wa_url }}" rel="noopener">Confirm on WhatsApp</a>
+  </div>
+
+  {% include "shop/_status.html" %}
+
+  <section class="box">
+    <h2>Items</h2>
+    <ul class="mini">
+      {% for i in order.items.all %}<li><span>{{ i.qty }} x {{ i.name }}{% if i.size != 'One size' %}<br><small class="muted">Size {{ i.size }}</small>{% endif %}</span><b>{{ i.line_total|money }}</b></li>{% endfor %}
+    </ul>
+    <dl class="sum">
+      <div><dt>Subtotal</dt><dd>{{ order.subtotal|money }}</dd></div>
+      <div><dt>Delivery</dt><dd>{% if order.shipping %}{{ order.shipping|money }}{% else %}Free{% endif %}</dd></div>
+      <div class="total"><dt>Pay on delivery</dt><dd>{{ order.total|money }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="box">
+    <h2>Delivering to</h2>
+    <p>{{ order.name }}, +91 {{ order.phone }}<br>{{ order.address }}<br>{{ order.city }}, {{ order.state }} {{ order.pincode }}</p>
+    <p class="muted small">Save your order number. You can check progress any time on the <a class="text-link" href="{% url 'shop:track' %}">track order</a> page with your mobile number.</p>
+  </section>
+  <p><a class="text-link" href="{% url 'shop:list' %}">Continue shopping</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+{% block body_class %}is-home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Streetwear built in Salem.</h1>
+      <p class="lede">Hoodies, jerseys, tees and caps with a clean fit. Order online and pay cash when it reaches your door.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="{% url 'shop:list' %}">Shop the collection</a>
+        <a class="btn btn-line" href="https://wa.me/{{ SHOP.whatsapp }}">Chat on WhatsApp</a>
+      </div>
+      <p class="rating"><strong>{{ SHOP.google_rating }}</strong> on Google from {{ SHOP.google_reviews }} reviews</p>
+    </div>
+    <div class="hero-art" aria-hidden="{% if featured %}false{% else %}true{% endif %}">
+      <span class="numeral" aria-hidden="true">FW</span>
+      {% for p in featured %}
+        <a class="hero-shot shot-{{ forloop.counter }}" href="{{ p.get_absolute_url }}">
+          <img src="{{ p.main_image.image.url }}" alt="{{ p.name }}" width="800" height="1000" {% if not forloop.first %}loading="lazy"{% endif %}>
+          <span>{{ p.name }}<br><b>{{ p.price|money }}</b></span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if categories %}
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">Shop by type</h2>
+    <ul class="cat-list" aria-label="Product categories">
+      {% for c in categories %}
+      <li>
+        <a href="{{ c.get_absolute_url }}" aria-label="Shop {{ c.name }}">
+          <span class="cat-icon" aria-hidden="true">
+            {% if 'hood' in c.name|lower %}
+            <svg viewBox="0 0 64 64"><path d="M22 19c1-8 4-12 10-12s9 4 10 12l10 6 5 28H7l5-28 10-6Zm4 1c1 6 3 9 6 9s5-3 6-9l-6 3-6-3Z"/><path d="M17 35h9v13h-9zm21 0h9v13h-9z"/></svg>
+            {% elif 'cap' in c.name|lower or 'hat' in c.name|lower %}
+            <svg viewBox="0 0 64 64"><path d="M11 38c2-13 10-22 22-22 11 0 18 8 19 20l-19 5-22-3Z"/><path d="M11 38c-7 1-9 5-5 9 5 5 18 4 29 1l17-6c7-2 7-7 0-8l-19 7-22-3Z"/></svg>
+            {% elif 'jog' in c.name|lower or 'pant' in c.name|lower or 'trouser' in c.name|lower %}
+            <svg viewBox="0 0 64 64"><path d="M18 8h28l5 48H35l-3-23-3 23H13l5-48Zm2 7h24l1 5H19l1-5Z"/></svg>
+            {% elif 'jersey' in c.name|lower or 'shirt' in c.name|lower or 'tee' in c.name|lower %}
+            <svg viewBox="0 0 64 64"><path d="m20 10 12 6 12-6 15 10-8 14-7-4v26H20V30l-7 4-8-14 15-10Zm7 3c1 5 2 7 5 7s4-2 5-7l-5 2-5-2Z"/></svg>
+            {% else %}
+            <svg viewBox="0 0 64 64"><path d="M12 18h40l-3 39H15l-3-39Zm9 0v-4a11 11 0 0 1 22 0v4h-5v-4a6 6 0 0 0-12 0v4H21Z"/></svg>
+            {% endif %}
+          </span>
+          <span class="cat-name">{{ c.name }}</span>
+          <span class="cat-count">{{ c.n }} item{{ c.n|pluralize }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">New arrivals</h2>
+      <a class="text-link" href="{% url 'shop:list' %}">View all</a>
+    </div>
+    {% if arrivals %}
+    <div class="grid">{% for p in arrivals %}{% include "shop/_card.html" %}{% endfor %}</div>
+    {% else %}
+    <p class="empty">Products are coming soon. Message us on WhatsApp to order today.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap">
+    <h2 class="section-title">How ordering works</h2>
+    <ol class="steps">
+      <li><b>Pick your size</b><span>Choose a piece and the size you wear.</span></li>
+      <li><b>Place the order</b><span>Add your address. No payment needed now.</span></li>
+      <li><b>Confirm on WhatsApp</b><span>One tap sends us your order number.</span></li>
+      <li><b>Pay on delivery</b><span>Pay cash to the courier when it arrives.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap visit">
+    <div>
+      <h2 class="section-title">Come see it in person</h2>
+      <p>{{ SHOP.address }}</p>
+    </div>
+    <a class="btn btn-line" href="https://www.instagram.com/{{ SHOP.instagram }}/" rel="noopener">See new drops on Instagram</a>
+  </div>
+</section>
+{% endblock %}
